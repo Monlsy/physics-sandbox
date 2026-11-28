@@ -24,6 +24,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // The scorer's own caps: the dossier text holds at most text_max_bytes; the other caps refuse
 // an entry the scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993
 // files in game/ or 48 MiB of game files, in all, or a path under game/ over 1000 bytes).
+// buildDossier returns the dossier bytes; the caller writes them to dossier.json.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
